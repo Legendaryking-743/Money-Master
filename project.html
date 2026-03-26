@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="project.css">
+<title>Mes Projets</title>
+
+</head>
+
+<body>
+
+<div class="card">
+ 
+  <h2>Mes Projets</h2>
+  <br>
+  <br>
+  <br>
+  <!--budjet-->
+  <p><b>Budget disponible :</b></p>
+  <input type="number" id="budget" placeholder="Entrer budget total en Ar">
+<br>
+<br>
+<br>
+  <!--Ajout du projet-->
+  <div class="row">
+    <input type="text" id="nomProjet" placeholder="Nom du projet">
+    <input type="number" id="prixProjet" placeholder="Prix estimé Ar">
+  </div>
+<br>
+<br>
+  <!--Boutton ajouter-->
+  <button class="main" onclick="ajouterProjet()">Ajouter le projet</button>
+
+  <!--Afficher projet-->
+  <div id="listeProjets"></div>
+
+  <!--total-->
+  <div class="total" id="totalProjet">Total projet : 0 Ar</div>
+  <div class="total" id="resteBudget">Reste budget : 0 Ar</div>
+
+  <!--Retour acceuil-->
+  <button class="main" onclick="location.href='index.html'">Retour Accueil</button>
+</div>
+
+<script>
+let projets = JSON.parse(localStorage.getItem("projets")) || [];
+
+function ajouterProjet() {
+  //recuperer les valeurs saisie
+  let nom = document.getElementById("nomProjet").value;
+  let prix = Number(document.getElementById("prixProjet").value);
+
+  //verification des champs
+  if (nom === "" || prix <= 0) {
+    alert("Remplis le nom et le prix du projet !");
+    return;
+  }
+
+  //ajouter le projet dans le tableau
+  projets.push({ nom, prix });
+  //sauvegarder dans le navigateur
+  localStorage.setItem("projets", JSON.stringify(projets));
+
+//Reinitialiser les champs
+  document.getElementById("nomProjet").value = "";
+  document.getElementById("prixProjet").value = "";
+
+  afficherProjets();
+}
+
+function supprimerProjet(index) {
+  projets.splice(index, 1);
+  localStorage.setItem("projets", JSON.stringify(projets));
+  afficherProjets();
+}
+
+//fonction afficher les projets
+function afficherProjets() {
+  let liste = document.getElementById("listeProjets");
+  liste.innerHTML = "";
+
+  let total = 0;
+
+  projets.forEach((p, i) => {
+    total += p.prix;
+
+    let div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = `
+      <span>${p.nom}</span>
+      <span>${p.prix.toLocaleString()} Ar 
+        <button onclick="supprimerProjet(${i})">X</button>
+      </span>
+    `;
+    liste.appendChild(div);
+  });
+
+  //Affichage du total
+  document.getElementById("totalProjet").innerText = 
+    "Total projet : " + total.toLocaleString() + " Ar";
+
+    //calcul du reste du budget
+  let budget = Number(document.getElementById("budget").value);
+  let reste = budget - total;
+
+  document.getElementById("resteBudget").innerText = 
+    "Reste budget : " + reste.toLocaleString() + " Ar";
+}
+//mise à jour si budzzzzzzzzzzet change
+document.getElementById("budget").addEventListener("input", afficherProjets);
+
+// chargement initial
+afficherProjets();
+</script>
+
+</body>
+</html>

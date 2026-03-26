@@ -1,0 +1,316 @@
+/* ============================================================
+   MONEYMASTER THEME - ADAPTED FOR LOGIN & REGISTER
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;900&display=swap');
+
+:root {
+    --bg-dark: #05070a;           
+    --card-surface: #111827;      
+    --mint-accent: #00ffaa;       
+    --rose-accent: #ff4d6d;       
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --mint-glow: rgba(0, 255, 170, 0.15);
+    --font-titles: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+/* ─── RESET & BASE ─────────────────────────────────────────── */
+*, *::before, *::after { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+html, body {
+    height: 100%;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    overflow: hidden;
+}
+
+/* ─── DECORATION BACKGROUND ────────────────────────────────── */
+.noise {
+    position: fixed; inset: 0; z-index: 100;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+}
+
+.bg-blur {
+    position: fixed; top: -10%; right: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0, 255, 170, 0.08) 0%, transparent 70%);
+    z-index: 0;
+    animation: float 12s infinite alternate ease-in-out;
+}
+
+@keyframes float {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-15%, 15%); }
+}
+
+/* ─── SPLIT LAYOUT ──────────────────────────────────────────── */
+.split-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    z-index: 1;
+}
+
+/* ─── LEFT PHOTO PANEL ──────────────────────────────────────── */
+.photo-panel {
+    position: relative;
+    width: 55%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.bg-photo {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: saturate(0.6) brightness(0.4) contrast(1.1);
+    transform: scale(1.02);
+    transition: transform 10s ease;
+}
+
+.photo-panel:hover .bg-photo {
+    transform: scale(1.08);
+}
+
+.photo-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(5, 7, 10, 0.8) 0%, rgba(0, 255, 170, 0.05) 100%);
+}
+
+.photo-text {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px;
+}
+
+.label {
+    font-family: var(--font-titles);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mint-accent);
+    margin-bottom: 12px;
+}
+
+.hero-title {
+    font-family: var(--font-titles);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.hero-title em {
+    font-style: normal;
+    color: var(--mint-accent);
+    text-shadow: 0 0 30px rgba(0, 255, 170, 0.4);
+}
+
+.hero-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+/* ─── RIGHT CARD PANEL ──────────────────────────────────────── */
+.card-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-dark);
+    padding: 40px;
+}
+
+.card {
+    width: 100%;
+    height: auto;
+    background: var(--card-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn { 
+    from { opacity: 0; transform: translateY(30px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+.card-header {
+    margin-bottom: 35px;
+}
+.card-header h1 {
+    font-family: var(--font-titles);
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--mint-accent);
+    text-align: center;
+}
+.card-header .tagline {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-align: center;
+    
+}
+
+.form-title {
+    font-family: var(--font-titles);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.tagline {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* ─── FORM ELEMENTS ─────────────────────────────────────────── */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-group label {
+    font-family: var(--font-titles);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--mint-accent);
+}
+
+input {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    color: white;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--mint-accent);
+    background: rgba(0, 255, 170, 0.02);
+    box-shadow: 0 0 15px var(--mint-glow);
+}
+
+/* ─── BUTTONS ───────────────────────────────────────────────── */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 15px;
+    font-family: var(--font-titles);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    border: none;
+}
+
+.btn.primary {
+    background: var(--mint-accent);
+    color: var(--bg-dark);
+}
+
+.btn.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 255, 170, 0.2);
+    filter: brightness(1.1);
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+}
+
+.btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--text-muted);
+}
+
+/* ─── UTILS ─────────────────────────────────────────────────── */
+.form-msg {
+    font-size: 0.85rem;
+    text-align: center;
+    margin: 10px 0;
+    min-height: 1.2rem;
+}
+
+.footer-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 25px;
+}
+
+.link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.link:hover {
+    color: var(--mint-accent);
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .photo-panel { width: 40%; }
+}
+
+@media (max-width: 680px) {
+    html, body { overflow: auto; }
+    .split-layout { flex-direction: column; height: auto; }
+    .photo-panel { width: 100%; height: 300px; }
+    .card-panel { padding: 20px; }
+    .card { border: none; background: transparent; box-shadow: none; padding: 20px; }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="noise"></div>
+
+<div class="split-layout">
+    <!-- Left: Photo Panel -->
+    <div class="photo-panel">
+        <img src="registre.jfif" alt="Finance" class="bg-photo">
+        <div class="photo-overlay"></div>
+        <div class="photo-text">
+            <span class="label">Inscription</span>
+            <h1 class="hero-title">Prenez le<br><em>contrôle.</em></h1>
+            <p class="hero-sub">Créez votre compte et commencez à gérer vos finances.</p>
+        </div>
+        <div class="corner-deco top-left"></div>
+        <div class="corner-deco bottom-right"></div>
+    </div>
+
+    <!-- Right: Form Panel -->
+    <div class="card-panel">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="form-title">Créer un compte</h2>
+            </div>
+
+            <form id="registerForm" class="auth-form">
+                <div class="field-group">
+                    <label>Nom d'utilisateur</label>
+                    <input type="text" id="registerUsername" placeholder="Choisissez un identifiant" required>
+                </div>
+                <div class="field-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="registerPassword" placeholder="Minimum 4 caractères" required>
+                </div>
+                <button type="submit" class="btn primary full-width">
+                    <span class="btn-icon">+</span>
+                    Créer mon compte
+                </button>
+            </form>
+
+            <p id="registerMessage" class="form-msg"></p>
+
+            <a href="index.html" class="link">⬅ Retour</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const username = document.getElementById('registerUsername').value.trim();
+        const password = document.getElementById('registerPassword').value;
+
+        if (password.length < 4) {
+            document.getElementById('registerMessage').textContent = '⚠ Le mot de passe doit contenir au moins 4 caractères.';
+            document.getElementById('registerMessage').style.color = '#ff4d6d';
+            return;
+        }
+
+        // Sauvegarder le nom pour l'afficher dans home.html
+        if (username) {
+            localStorage.setItem('mm_user_name', username);
+            localStorage.setItem('profile_name', username);
+        }
+
+        window.location.href = 'home.html';
+    });
+</script>
+
+</body>
+</html>

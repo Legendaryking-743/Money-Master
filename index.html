@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMaster</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00ffaa">
+    <link rel="apple-touch-icon" href="ispm.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .logo-top-left {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 200;
+        }
+        .logo-top-left img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            border-radius: 12px;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+        }
+    </style>
+</head>
+<body>
+
+<div class="logo-top-left">
+    <img src="ispm.png" alt="ISPM">
+</div>
+
+<div class="bg-overlay"></div>
+<div class="noise"></div>
+
+<div class="split-layout">
+    <div class="photo-panel">
+        <img src="rana.jfif" alt="Finance" class="bg-photo">
+        <div class="photo-overlay"></div>
+        <div class="photo-text">
+            <span class="label">Bienvenue</span>
+            <h1 class="hero-title">Gérez votre<br><em>argent.</em></h1>
+            <p class="hero-sub">Suivez vos finances, contrôlez vos dépenses, en toute sécurité.</p>
+        </div>
+        <div class="corner-deco top-left"></div>
+        <div class="corner-deco bottom-right"></div>
+    </div>
+
+    <div class="card-panel">
+        <div class="card">
+            <div class="card-header">
+                <h1>Login</h1>
+                <p class="tagline">Accédez à votre portefeuille</p>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn primary" onclick="location.href='login.html'">
+                    <span class="btn-icon">Se connecter</span>
+                </button>
+                <button class="btn secondary" onclick="location.href='register.html'">
+                    <span class="btn-icon">Créer un compte</span>
+                </button>
+            </div>
+
+            <p class="footer-note">Plateforme sécurisée · Chiffrement bout-en-bout</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js')
+                .then(reg => console.log('[SW] Enregistré :', reg.scope))
+                .catch(err => console.log('[SW] Erreur :', err));
+        });
+    }
+</script>
+
+</body>
+</html>

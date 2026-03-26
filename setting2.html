@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMaster - Paramètres</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="home.css">
+    <style>
+        :root {
+            --primary-color: #4ade80;
+            --danger-color: #ff4d6d;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+        }
+        .settings-container { padding: 20px 15px 100px; max-width: 600px; margin: 0 auto; }
+        .section-title { font-size: 1.2rem; margin: 25px 0 15px; color: var(--primary-color); display: flex; align-items: center; gap: 10px; }
+        .setting-card { background: var(--glass-bg); backdrop-filter: blur(15px); border-radius: 20px; padding: 20px; border: 1px solid rgba(255, 255, 255, 0.15); margin-bottom: 20px; }
+        .setting-item { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .setting-item:last-child { border-bottom: none; }
+        .item-info { display: flex; flex-direction: column; }
+        .item-label { font-weight: 600; font-size: 0.95rem; }
+        .item-desc { font-size: 0.75rem; opacity: 0.7; color: #eee; }
+        input[type="text"], select { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 8px 12px; border-radius: 8px; text-align: right; }
+        .actions { margin-top: 30px; display: flex; flex-direction: column; gap: 10px; }
+        .btn { width: 100%; padding: 14px; border-radius: 12px; border: none; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; }
+        .btn-save { background: var(--primary-color); color: #061a12; }
+        .btn-login { background: white; color: #000; text-decoration: none; }
+        .btn-logout { background: transparent; color: var(--danger-color); border: 1px solid var(--danger-color); }
+        .btn:hover { opacity: 0.8; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="bg-blur"></div>
+
+    <header>
+        <div class="titre"><h1 data-key="config_title">Configuration</h1></div>
+        <div class="profil">
+            <div class="avatar"><img src="img/img/Icone.png" alt="avatar"></div>
+        </div>
+    </header>
+
+    <main class="settings-container">
+        <div class="section-title"><i class="fa-solid fa-user"></i> <span data-key="profile_section">Profil Utilisateur</span></div>
+        <div class="setting-card">
+            <div class="setting-item">
+                <div class="item-info">
+                    <span class="item-label" data-key="display_name">Nom d'affichage</span>
+                    <span class="item-desc" data-key="display_desc">Comment vous voulez être appelé</span>
+                </div>
+                <input type="text" id="usernameInput">
+            </div>
+            <div class="setting-item">
+                <div class="item-info">
+                    <span class="item-label" data-key="currency_label">Devise</span>
+                    <span class="item-desc" data-key="currency_desc">Monnaie par défaut (Ar, €, $)</span>
+                </div>
+                <input type="text" id="currencyInput" maxlength="3">
+            </div>
+        </div>
+
+        <div class="section-title"><i class="fa-solid fa-sliders"></i> <span data-key="pref_section">Préférences</span></div>
+        <div class="setting-card">
+            <div class="setting-item">
+                <div class="item-info">
+                    <span class="item-label" data-key="notif_label">Notifications</span>
+                    <span class="item-desc" data-key="notif_desc">Alerte en cas de budget dépassé</span>
+                </div>
+                <input type="checkbox" checked>
+            </div>
+            <div class="setting-item">
+                <div class="item-info">
+                    <span class="item-label" data-key="lang_label">Langue</span>
+                </div>
+                <select id="langSelect" onchange="changeLanguage(this.value)">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-save" onclick="saveSettings()">
+                <i class="fa-solid fa-check"></i> <span data-key="btn_save">Sauvegarder</span>
+            </button>
+            <a href="login.html" class="btn btn-login">
+                <i class="fa-solid fa-right-to-bracket"></i> <span data-key="btn_login">Se connecter</span>
+            </a>
+            <button class="btn btn-logout" onclick="logout()">
+                <i class="fa-solid fa-power-off"></i> <span data-key="btn_logout">Déconnexion</span>
+            </button>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i><span data-key="nav_home">Home</span></a>
+        <a href="graphes.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span data-key="nav_graph">Graphe</span></a>
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-gauge"></i><span data-key="nav_dash">Dashboard</span></a>
+        <a href="Depenses.html" class="nav-item"><i class="fa-solid fa-wallet"></i><span data-key="nav_wallet">Dépense</span></a>
+        <a href="setting2.html" class="nav-item active"><i class="fa-solid fa-gear"></i><span data-key="nav_settings">Paramètres</span></a>
+    </nav>
+
+    <script src="lang.js"></script>
+    <script>
+        // Initialisation des champs
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('usernameInput').value = localStorage.getItem('mm_user_name') || "Utilisateur";
+            document.getElementById('currencyInput').value = localStorage.getItem('mm_currency') || "Ar";
+            document.getElementById('langSelect').value = localStorage.getItem('mm_lang') || "fr";
+        });
+
+        function changeLanguage(val) {
+            localStorage.setItem('mm_lang', val);
+            applyLanguage(); // Fonction venant de lang.js
+        }
+
+        function saveSettings() {
+            const name = document.getElementById('usernameInput').value;
+            const curr = document.getElementById('currencyInput').value;
+            const lang = document.getElementById('langSelect').value;
+
+            localStorage.setItem('mm_user_name', name);
+            localStorage.setItem('mm_currency', curr);
+            localStorage.setItem('mm_lang', lang);
+
+            const msg = lang === 'en' ? "✅ Saved!" : "✅ Enregistré !";
+            alert(msg);
+            window.location.href = "home.html";
+        }
+
+        function logout() {
+            if(confirm("Quitter ?")) window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

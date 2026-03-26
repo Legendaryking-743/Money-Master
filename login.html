@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .logo-top-left {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 200;
+        }
+        .logo-top-left img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            border-radius: 12px;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+        }
+    </style>
+</head>
+<body>
+
+<div class="logo-top-left">
+    <img src="ispm.png" alt="ISPM">
+</div>
+
+<div class="noise"></div>
+
+<div class="split-layout">
+    <!-- Left: Photo Panel -->
+    <div class="photo-panel">
+        <img src="login.jfif" alt="Wallet" class="bg-photo">
+        <div class="photo-overlay"></div>
+        <div class="photo-text">
+            <span class="label">Connexion</span>
+            <h1 class="hero-title">Bon<br><em>retour.</em></h1>
+            <p class="hero-sub">Vos finances vous attendent.</p>
+        </div>
+        <div class="corner-deco top-left"></div>
+        <div class="corner-deco bottom-right"></div>
+    </div>
+
+    <!-- Right: Form Panel -->
+    <div class="card-panel">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="form-title">Connexion</h2>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="field-group">
+                    <label>Nom d'utilisateur</label>
+                    <input type="text" id="loginUsername" placeholder="Entrez votre identifiant" required>
+                </div>
+                <div class="field-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn primary full-width">
+                    <span class="btn-icon">→</span>
+                    Se connecter
+                </button>
+            </form>
+
+            <p id="loginMessage" class="form-msg"></p>
+
+            <a href="index.html" class="link">⬅ Retour</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const username = document.getElementById('loginUsername').value.trim();
+        if (username) {
+            localStorage.setItem('mm_user_name', username);
+            localStorage.setItem('profile_name', username);
+        }
+        window.location.href = 'home.html';
+    });
+</script>
+
+</body>
+</html>
